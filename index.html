@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdontoVida Prime</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#inicio">Odonto<span>Vida</span> Prime</a>
+    <nav class="nav">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Clínica</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="primary" onclick="goToBooking()">Agendar</button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">Clínica odontológica em Camaçari</p>
+        <h1>Cuidado dental moderno para um <span>sorriso seguro</span>.</h1>
+        <p class="lead">Atendimento humanizado, tecnologia digital e agendamento simples para consultas, estética, implantes, ortodontia e odontopediatria.</p>
+        <div class="actions">
+          <button class="primary" onclick="goToBooking()">Agendar consulta</button>
+          <a class="ghost" href="#servicos">Ver tratamentos</a>
+        </div>
+        <div class="stats">
+          <div><strong>+2.000</strong><small>pacientes</small></div>
+          <div><strong>4.9/5</strong><small>avaliação</small></div>
+          <div><strong>12x</strong><small>parcelamento</small></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMid slice">
+          <rect width="640" height="560" fill="#dceeff"/>
+          <rect x="85" y="80" width="470" height="340" rx="26" fill="#fff"/>
+          <circle cx="320" cy="180" r="60" fill="#f0c49d"/>
+          <path d="M260 165c22-70 120-70 142 0 12-64-28-102-70-104-48-2-88 36-72 104z" fill="#123a5f"/>
+          <rect x="230" y="250" width="180" height="130" rx="22" fill="#ffffff" stroke="#dbe4ee"/>
+          <path d="M210 338c62 38 158 38 220 0" fill="none" stroke="#2aa876" stroke-width="14" stroke-linecap="round"/>
+          <circle cx="478" cy="142" r="42" fill="#2aa876" opacity=".18"/>
+          <text x="478" y="159" text-anchor="middle" font-size="42">🦷</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section" id="servicos">
+      <div class="section-head">
+        <p class="eyebrow">Tratamentos</p>
+        <h2>Serviços principais</h2>
+      </div>
+      <div class="filters">
+        <button class="chip active" data-filter="all">Todos</button>
+        <button class="chip" data-filter="prev">Preventivo</button>
+        <button class="chip" data-filter="est">Estético</button>
+        <button class="chip" data-filter="cir">Cirúrgico</button>
+        <button class="chip" data-filter="inf">Infantil</button>
+      </div>
+      <div class="grid" id="services"></div>
+    </section>
+
+    <section class="section about" id="sobre">
+      <div>
+        <p class="eyebrow">A clínica</p>
+        <h2>Ambiente acolhedor com precisão digital.</h2>
+        <p>A OdontoVida Prime combina planejamento individual, radiografia digital e materiais de alta qualidade para entregar tratamentos mais previsíveis.</p>
+      </div>
+      <div class="checks">
+        <span>✓ Esterilização rigorosa</span>
+        <span>✓ Diagnóstico digital</span>
+        <span>✓ Equipe especializada</span>
+        <span>✓ Pagamento facilitado</span>
+      </div>
+    </section>
+
+    <section class="section" id="equipe">
+      <div class="section-head">
+        <p class="eyebrow">Especialistas</p>
+        <h2>Equipe que cuida de perto</h2>
+      </div>
+      <div class="team" id="team"></div>
+    </section>
+
+    <section class="section booking" id="agendar">
+      <div class="section-head">
+        <p class="eyebrow">Agendamento</p>
+        <h2>Marque sua consulta</h2>
+      </div>
+      <form class="form" onsubmit="submitBooking(event)">
+        <label class="full">Nome completo *<input id="nome" required placeholder="Seu nome"></label>
+        <label>WhatsApp *<input id="whats" required placeholder="(71) 99999-0000"></label>
+        <label>E-mail<input id="email" type="email" placeholder="seu@email.com"></label>
+        <label>Serviço *<select id="servico" required><option value="">Selecione</option><option>Limpeza dental</option><option>Clareamento</option><option>Implante dentário</option><option>Ortodontia</option><option>Tratamento de canal</option><option>Odontopediatria</option></select></label>
+        <label>Data desejada *<input id="data" type="date" required></label>
+        <label class="full">Observações<textarea id="obs" placeholder="Dor, urgência ou preferência de horário"></textarea></label>
+        <button class="primary full" type="submit">Enviar solicitação</button>
+      </form>
+    </section>
+
+    <section class="section contact" id="contato">
+      <div>
+        <p class="eyebrow">Contato</p>
+        <h2>Estamos no centro de Camaçari</h2>
+        <p>Rua das Acácias, 250 — Centro<br>Camaçari, BA</p>
+        <p>WhatsApp: (71) 99999-0000</p>
+      </div>
+      <div class="map">📍</div>
+    </section>
+  </main>
+
+  <footer>© 2026 OdontoVida Prime</footer>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
